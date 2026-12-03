@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BobbMann</title>
+<meta name="description" content="BobbMann — swim coach, triathlete and app builder in Dallas. Productions, Fitness and Swim.">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident personal brand, sharp and dark like the BM logo
+   IDEA: the logo's twirling blue/red ring is the hub; three doors orbit out of it
+   PICTURE: the chrome BM logo large, with a slow blue/red light sweeping behind it
+   COLOUR and TYPE: charcoal black, chrome silver, royal blue, crimson; Cormorant serif echoes the BM letters, Inter for text
+   LAYOUT: hero logo + name, three big colour doors, short about, contact, footer */
+:root{color-scheme:dark;--bg:#0b0c10;--panel:#14161c;--ink:#eef0f4;--mute:#a3a9b5;--blue:#2457e6;--blue2:#0f2a7a;--red:#c8162b;--red2:#5c0812;--silver:#cfd4dc}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+nav .brand{display:flex;gap:10px;align-items:center;font-weight:700;text-decoration:none;letter-spacing:.01em}
+nav .brand img{width:34px;height:34px;border-radius:50%}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{text-decoration:none;color:var(--mute);font-weight:500}
+nav ul a:hover,nav ul a:focus-visible{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding:clamp(28px,6vw,80px) 0 clamp(40px,6vw,90px)}
+.logo{position:relative;aspect-ratio:1;max-width:520px;width:100%;justify-self:center}
+.logo::before{content:"";position:absolute;inset:-8%;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 20%,rgba(36,87,230,.55) 30%,transparent 42% 70%,rgba(200,22,43,.5) 80%,transparent 92%);filter:blur(38px);animation:spin 14s linear infinite}
+.logo img{position:relative;width:100%;height:100%;border-radius:50%;display:block;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.logo::before{animation:none}}
+h1{font:700 clamp(48px,8vw,96px)/1 "Cormorant Garamond",Georgia,serif;margin:0 0 14px;letter-spacing:-.01em}
+.lede{font-size:clamp(17px,1.6vw,20px);color:var(--silver);max-width:34ch;margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid #2a2e38}
+.btn.main{background:linear-gradient(90deg,var(--blue),var(--red));border:0}
+.btn:focus-visible,.door:focus-visible{outline:3px solid #fff;outline-offset:3px}
+h2{font:700 clamp(32px,4vw,46px)/1.05 "Cormorant Garamond",Georgia,serif;margin:0 0 10px}
+.sub{color:var(--mute);margin:0 0 28px;max-width:60ch}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding-bottom:clamp(48px,7vw,96px)}
+.door{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:360px;padding:26px;border-radius:22px;text-decoration:none;overflow:hidden;transition:transform .25s ease}
+.door:hover{transform:translateY(-4px)}
+.door svg{position:absolute;top:22px;right:22px;width:120px;height:120px;opacity:.95}
+.door h3{font:700 32px/1.05 "Cormorant Garamond",Georgia,serif;margin:0 0 6px}
+.door p{margin:0 0 14px;color:rgba(255,255,255,.82);font-size:15px}
+.door .url{font-weight:600;font-size:14px;opacity:.9}
+.prod{background:radial-gradient(120% 90% at 85% 10%,#e0283f 0,var(--red) 30%,var(--red2) 100%)}
+.fit{background:radial-gradient(120% 90% at 85% 10%,#f4f6fa 0,#9aa1ad 38%,#2b2f37 100%);color:#0b0c10}
+.fit p{color:rgba(11,12,16,.8)}
+.swim{background:radial-gradient(120% 90% at 85% 10%,#4a7bff 0,var(--blue) 30%,var(--blue2) 100%)}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);padding:clamp(40px,6vw,80px) 0;border-top:1px solid #1f222a}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-content:start}
+.fact{background:var(--panel);border-radius:16px;padding:18px}
+.fact b{display:block;font:700 30px/1 "Cormorant Garamond",Georgia,serif;margin-bottom:6px}
+.fact span{color:var(--mute);font-size:14px}
+.contact{padding:clamp(40px,6vw,80px) 0;border-top:1px solid #1f222a;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+.contact p{margin:4px 0;color:var(--silver)}
+footer{padding:26px 0 40px;color:var(--mute);font-size:13px;border-top:1px solid #1f222a}
+@media(max-width:860px){.doors{grid-template-columns:1fr}.door{min-height:240px}.about{grid-template-columns:1fr}}
+@media(max-width:640px){.hero{grid-template-columns:1fr;text-align:center}.lede{margin-inline:auto}.cta{justify-content:center}.logo{max-width:320px;order:-1}nav ul{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="#"><img src="logo.jpg" alt="">BobbMann</a>
+    <ul><li><a href="#sites">Sites</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <h1>BobbMann</h1>
+      <p class="lede">Swim coach, triathlete and builder of apps for athletes and coaches. Dallas, Texas.</p>
+      <div class="cta">
+        <a class="btn main" href="#sites">Explore</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <div class="logo"><img src="logo.jpg" alt="BobbMann BM logo with blue and red rings"></div>
+  </header>
+
+  <section id="sites">
+    <h2>Three sides of BobbMann</h2>
+    <p class="sub">Everything I make lives in one of these.</p>
+    <div class="doors">
+      <a class="door prod" href="https://bobbmannproductions.com">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="3"/><path d="M48 38 L86 60 L48 82 Z" fill="#fff"/></svg>
+        <h3>Productions</h3>
+        <p>The apps, tools and projects I've built, all in one showcase.</p>
+        <span class="url">bobbmannproductions.com →</span>
+      </a>
+      <a class="door fit" href="https://bobbmannfitness.com">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="4" y="4" width="112" height="112" rx="26" fill="#c8162b"/><path d="M16 64 H40 L48 44 L60 86 L70 34 L78 64 H104" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Fitness</h3>
+        <p>Zoned In, my training app, plus the testing and coaching tools behind it.</p>
+        <span class="url">bobbmannfitness.com →</span>
+      </a>
+      <a class="door swim" href="https://bobbmannswim.com">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M8 50 q13 -14 26 0 t26 0 t26 0 t26 0" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M8 74 q13 -14 26 0 t26 0 t26 0 t26 0" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="7" stroke-linecap="round"/></svg>
+        <h3>Swim</h3>
+        <p>Swim lessons, open water coaching and my swim tools.</p>
+        <span class="url">bobbmannswim.com →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div>
+      <h2>About Bobby</h2>
+      <p class="sub" style="margin-bottom:14px">I'm Bobby Manning. I coach swimmers and triathletes, run performance testing, and teach group fitness in Dallas.</p>
+      <p class="sub">Before coaching I spent years in live event video, working up from the warehouse to director of video. Now I put that same build-it-yourself energy into apps that make coaching and training easier.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>2021</b><span>Started coaching swim</span></div>
+      <div class="fact"><b>Founder</b><span>of a youth competitive swim team</span></div>
+      <div class="fact"><b>Triathlete</b><span>TexasMan, Blackland and Spartan races</span></div>
+      <div class="fact"><b>Builder</b><span>Training, timing and coaching apps</span></div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div>
+      <h2>Let's talk</h2>
+      <p>Email: <a href="mailto:bobby@bobbmann.com">bobby@bobbmann.com</a></p>
+      <p>Instagram: <a href="https://instagram.com/bobbmannfitness">@bobbmannfitness</a></p>
+    </div>
+    <a class="btn main" href="mailto:bobby@bobbmann.com">Email Bobby</a>
+  </section>
+
+  <footer>© 2026 Bobbmann Productions LLC</footer>
+</div>
+</body>
+</html>
