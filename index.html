@@ -122,13 +122,14 @@ html{scroll-behavior:smooth}body{margin:0}
 .lc .shot img{width:100%}
 .lc .sh-max,.lc .sh-maxgame,.lc .sh-watchmesurf{inset:0;width:100%;border:0;border-radius:0}
 .lc .sh-max img,.lc .sh-maxgame img,.lc .sh-watchmesurf img{width:100%;height:100%;object-fit:cover;object-position:56% 50%}
+.lc .sh-coachsplit{top:39%}
 .lc .sh-home{left:28%;width:52%;top:8%;border:0;border-radius:0;background:none}
 .lc .sh-watch{left:14%;width:72%;top:14%;bottom:14%;border:calc(var(--w)*.03) solid #cfd6e4;border-radius:50%}
 .lc .k-watch .ic,.lc .k-max .ic,.lc .k-maxgame .ic{display:none}
 .lc .bi{position:absolute;left:11%;top:11%;width:78%}
 .lc .k-slowfast .bi,.lc .k-coachsplit .bi{border-radius:0}
 /* Name, one line and the link for the front cover, between the arrows */
-.lc .now{display:grid;grid-template-columns:64px minmax(0,440px) 64px;justify-content:center;align-items:center;gap:20px;padding:0 18px;margin-top:-6px}
+.lc .now{display:grid;grid-template-columns:64px minmax(0,440px) 64px;justify-content:center;align-items:center;gap:20px;padding:0 18px;margin-top:6px}
 .lc .caps{display:grid}
 .lc .cap{grid-area:1/1;text-align:center;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .22s,transform .3s,visibility 0s .22s}
 .lc .cap.on{opacity:1;visibility:visible;transform:none;transition:opacity .3s .06s,transform .35s .06s}
@@ -153,7 +154,7 @@ html{scroll-behavior:smooth}body{margin:0}
 .lc .now{grid-template-columns:50px minmax(0,1fr) 50px;gap:8px;padding:0 12px}
 .lc .cap h3{font-size:25px}.lc .cap p{font-size:15px;margin-bottom:10px}
 .lc .ar{width:50px;height:50px;padding:12px}.lc .ar svg{width:26px;height:26px}
-.lc .dock{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin-top:14px;padding:4px 18px 8px;gap:6px}
+.lc .dock{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;margin-top:14px;padding:4px 18px 8px;gap:6px}
 .lc h2{font-size:30px;margin-bottom:14px}
 }
 .site{overflow:clip}
