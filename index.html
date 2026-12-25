@@ -1,136 +1,247 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BobbMann</title>
-<meta name="description" content="BobbMann — swim coach, triathlete and app builder in Dallas. Productions, Fitness and Swim.">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BobbMann</title><meta name="description" content="Apps by BobbMann: swim coach, triathlete and app builder in Dallas, Texas.">
 <link rel="icon" href="icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: confident personal brand, sharp and dark like the BM logo
-   IDEA: the logo's twirling blue/red ring is the hub; three doors orbit out of it
-   PICTURE: the chrome BM logo large, with a slow blue/red light sweeping behind it
-   COLOUR and TYPE: charcoal black, chrome silver, royal blue, crimson; Cormorant serif echoes the BM letters, Inter for text
-   LAYOUT: hero logo + name, three big colour doors, short about, contact, footer */
-:root{color-scheme:dark;--bg:#0b0c10;--panel:#14161c;--ink:#eef0f4;--mute:#a3a9b5;--blue:#2457e6;--blue2:#0f2a7a;--red:#c8162b;--red2:#5c0812;--silver:#cfd4dc}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
-nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
-nav .brand{display:flex;gap:10px;align-items:center;font-weight:700;text-decoration:none;letter-spacing:.01em}
-nav .brand img{width:34px;height:34px;border-radius:50%}
-nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
-nav ul a{text-decoration:none;color:var(--mute);font-weight:500}
-nav ul a:hover,nav ul a:focus-visible{color:var(--ink)}
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding:clamp(28px,6vw,80px) 0 clamp(40px,6vw,90px)}
-.logo{position:relative;aspect-ratio:1;max-width:520px;width:100%;justify-self:center}
-.logo::before{content:"";position:absolute;inset:-8%;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 20%,rgba(36,87,230,.55) 30%,transparent 42% 70%,rgba(200,22,43,.5) 80%,transparent 92%);filter:blur(38px);animation:spin 14s linear infinite}
-.logo img{position:relative;width:100%;height:100%;border-radius:50%;display:block;box-shadow:0 30px 80px rgba(0,0,0,.6)}
-@keyframes spin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.logo::before{animation:none}}
-h1{font:700 clamp(48px,8vw,96px)/1 "Cormorant Garamond",Georgia,serif;margin:0 0 14px;letter-spacing:-.01em}
-.lede{font-size:clamp(17px,1.6vw,20px);color:var(--silver);max-width:34ch;margin:0 0 28px}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid #2a2e38}
-.btn.main{background:linear-gradient(90deg,var(--blue),var(--red));border:0}
-.btn:focus-visible,.door:focus-visible{outline:3px solid #fff;outline-offset:3px}
-h2{font:700 clamp(32px,4vw,46px)/1.05 "Cormorant Garamond",Georgia,serif;margin:0 0 10px}
-.sub{color:var(--mute);margin:0 0 28px;max-width:60ch}
-.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding-bottom:clamp(48px,7vw,96px)}
-.door{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:360px;padding:26px;border-radius:22px;text-decoration:none;overflow:hidden;transition:transform .25s ease}
-.door:hover{transform:translateY(-4px)}
-.door svg{position:absolute;top:22px;right:22px;width:120px;height:120px;opacity:.95}
-.door h3{font:700 32px/1.05 "Cormorant Garamond",Georgia,serif;margin:0 0 6px}
-.door p{margin:0 0 14px;color:rgba(255,255,255,.82);font-size:15px}
-.door .url{font-weight:600;font-size:14px;opacity:.9}
-.prod{background:radial-gradient(120% 90% at 85% 10%,#e0283f 0,var(--red) 30%,var(--red2) 100%)}
-.fit{background:radial-gradient(120% 90% at 85% 10%,#aeb5c1 0,#59606c 38%,#23262e 100%);color:#fff}
-.fit p{color:rgba(255,255,255,.85)}
-.swim{background:radial-gradient(120% 90% at 85% 10%,#4a7bff 0,var(--blue) 30%,var(--blue2) 100%)}
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);padding:clamp(40px,6vw,80px) 0;border-top:1px solid #1f222a}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-content:start}
-.fact{background:var(--panel);border-radius:16px;padding:18px}
-.fact b{display:block;font:700 30px/1 "Cormorant Garamond",Georgia,serif;margin-bottom:6px}
-.fact span{color:var(--mute);font-size:14px}
-.contact{padding:clamp(40px,6vw,80px) 0;border-top:1px solid #1f222a;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
-.contact p{margin:4px 0;color:var(--silver)}
-footer{padding:26px 0 40px;color:var(--mute);font-size:13px;border-top:1px solid #1f222a}
-@media(max-width:860px){.doors{grid-template-columns:1fr}.door{min-height:240px}.about{grid-template-columns:1fr}}
-@media(max-width:640px){.hero{grid-template-columns:1fr;text-align:center}.lede{margin-inline:auto}.cta{justify-content:center}.logo{max-width:320px;order:-1}nav{flex-wrap:wrap;gap:0}nav ul{width:100%;gap:0 22px}.door svg{width:78px;height:78px}.fact b{font-size:24px}nav ul a{display:inline-flex;align-items:center;min-height:44px}h1{font-size:clamp(40px,13vw,56px)}}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <nav>
-    <a class="brand" href="#"><img src="logo.jpg" alt="">BobbMann</a>
-    <ul><li><a href="#sites">Sites</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
-  </nav>
+html{scroll-behavior:smooth}body{margin:0}
+@font-face{font-family:Arch;src:url(fonts/archivo.woff2);font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:Int;src:url(fonts/inter.woff2);font-weight:100 900}
+.site,.site *{box-sizing:border-box}
+.site{line-height:1.45;font-size:17px}
+.site [hidden]{display:none!important}
+.site h1,.site h2,.site h3,.site p,.site dl,.site dd{margin:0}
+.site a{color:inherit;text-decoration:none}
+.site a:focus-visible{outline:3px solid #f0b323;outline-offset:3px}
+.site img{display:block;max-width:100%}
+.site .g{display:block;width:44px;height:44px}.site .g svg{display:block;width:100%;height:100%}
+.site nav{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:1160px;margin:0 auto;padding:18px 28px}
+.site .brand{white-space:nowrap;display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px}.site .brand img{width:44px;height:44px}
+.site .links{display:flex;gap:24px;font-weight:600;font-size:16px}
+.site .sec,.site .con,.site .hero{max-width:1160px;margin:0 auto;padding:44px 28px}
+.site .btn{display:inline-block;font-weight:700;padding:14px 24px;margin:0 10px 10px 0}
+.site footer{max-width:1160px;margin:0 auto;padding:26px 28px 40px;font-size:14px;opacity:.75}
+.site .hero{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center}
+.site .hv{display:flex;justify-content:center}
+.site .face{border-radius:50%}
+.site .offers{display:grid;gap:18px}
+.site .bibs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.site .bib{background:#fff;color:#14161c;border-radius:10px;padding:0 0 16px;text-align:center;overflow:hidden;border:1px solid #d5d8de}
+.site .bib .bt{background:var(--c);color:#fff;font-weight:700;font-size:16px;padding:10px}
+.site .bib:last-child .bt{color:#14161c}
+.site .bib b{display:block;line-height:1;padding:22px 6px 8px}.site .bib span{font-weight:600;font-size:17px;color:#464b57}
+.site .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px}
+.site .facts dt{font-weight:700;font-size:20px}.site .facts dd{opacity:.8}
+.site .about{display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:center}
+.site .about .face{width:200px;height:200px}.site .about p{font-size:19px;max-width:62ch}
+.site .doors{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.site .door{display:block;padding:24px;color:#fff}.site .door b{display:block;font-size:26px;margin-top:14px}.site .door span{display:block}
+.site .d-fitness{background:#b3152a}.site .d-swim{background:#0a4fd0}.site .d-productions{background:#2a2f3c}
+.site .lake{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.site .lake b{display:block;font-size:19px}
 
-  <header class="hero">
-    <div>
-      <h1>BobbMann</h1>
-      <p class="lede">Swim coach, triathlete and builder of apps for athletes and coaches. Dallas, Texas.</p>
-      <div class="cta">
-        <a class="btn main" href="#sites">Explore</a>
-        <a class="btn" href="#contact">Get in touch</a>
-      </div>
-    </div>
-    <div class="logo"><img src="logo.jpg" alt="BobbMann BM logo with blue and red rings"></div>
-  </header>
+/* look 2: color posters */
+.l2{background:#fff;color:#12141a;font-family:Arch,Archivo,sans-serif}
+.l2 h1,.l2 h2,.l2 .post h3,.l2 .bib b{font-stretch:118%;font-weight:850}
+.l2 .hero{max-width:none;padding:56px max(28px,calc((100% - 1104px)/2));background:#0b0d14;color:#fff}
+.l2.s-fitness .hero{background:#c8162b}.l2.s-swim .hero{background:#0a4fd0}
+.l2 h1{font-size:72px;line-height:.98;letter-spacing:-2px}
+.l2 .hero p{font-size:21px;margin:20px 0 28px;max-width:36ch}
+.l2 h2{font-size:42px;letter-spacing:-1px;margin-bottom:24px;line-height:1.05}
+.l2 .ring{width:380px;height:380px}.l2 .hv .face{width:360px;height:360px;border:12px solid #fff}
+.l2 .btn{background:#fff;color:#12141a;border-radius:4px}
+.l2 .btn.two{background:none;border:2px solid #fff;color:#fff;padding:12px 22px}
+.l2 .posts{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.l2 .post{grid-column:span 2;height:560px;overflow:hidden;border-radius:6px;display:flex;flex-direction:column;justify-content:space-between}
+.l2 .post .tx{padding:26px 26px 0}
+.l2 .post:nth-child(1),.l2 .post:nth-child(2){grid-column:span 3}
+.l2 .minis{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:16px}
+.l2 .n3 .post,.l2 .n3 .post:nth-child(1),.l2 .n3 .post:nth-child(2){grid-column:span 2}
+.l2 .n6 .post:nth-child(6){grid-column:span 6;height:340px;display:grid;grid-template-columns:1fr 1.4fr}.l2 .n6 .p-max .shot{height:340px;margin:0}.l2 .n6 .p-max .shot img{height:340px}
+.l2 .minis.m3{grid-template-columns:repeat(3,1fr)}
+.l2 .post .ic,.l2 .mini .ic,.l1 .widget .ic{border:2px solid rgba(255,255,255,.4)}
+.l2 .post .ic{width:76px;height:76px;border-radius:18px;margin-bottom:16px}
+.l2 .post h3{font-size:31px;line-height:1.03;letter-spacing:-.6px;margin-bottom:8px}
+.l2 .post p{font-size:17px;max-width:32ch;margin-bottom:12px}
+.l2 .go{font-weight:700;border-bottom:3px solid currentColor;display:inline-block}.l2 .go.off{border:0;opacity:.85}
+.l2 .shot{height:290px;overflow:hidden;margin:18px auto 0;width:270px;border:9px solid #101218;border-bottom:0;border-radius:30px 30px 0 0;background:#101218}
+.l2 .shot img{width:100%}
+.l2 .sh-coachsplit{height:262px}
+.l2 .sh-max{width:100%;border:0;border-radius:0;height:270px}.l2 .sh-max img{height:270px;object-fit:cover}
+.l2 .sh-watchmesurf{width:100%;border:0;border-radius:0;background:none;height:270px}.l2 .sh-watchmesurf img{height:270px;object-fit:cover}
+.l2 .sh-home{background:none;border:0;border-radius:0;height:280px}.l2 .sh-home img{height:280px;width:auto;margin:0 auto}
+.l2 .sh-watch{border-radius:50%;height:264px;width:264px;border:12px solid #cfd6e4;margin-bottom:28px}
+.l2 .mini{display:flex;gap:18px;align-items:center;padding:20px;border-radius:6px}
+.l2 .mini .ic{width:84px;height:84px;border-radius:20px;flex:none}.l2 .mini h3{font-size:22px;font-weight:800}
+.l2 .offers{grid-template-columns:repeat(2,1fr);gap:16px}.l2.s-swim .offers{grid-template-columns:repeat(3,1fr)}
+.l2 .offer{background:var(--c);color:#fff;border-radius:6px;padding:26px 26px 30px}
+.l2 .offer .g{width:92px;height:92px;margin-bottom:26px}.l2 .offer h3{font-size:27px;font-weight:800;line-height:1.08;margin-bottom:8px}
+.l2 .bib b{font-size:33px;letter-spacing:-1px}.l2 .bib{border:3px solid #12141a;border-radius:6px}
+.l2 .door{border-radius:6px}.l2 .door b{font-weight:800}
+.l2 .lake{margin-top:16px;gap:16px}.l2 .lake div{background:#dfeafe;padding:20px 24px;border-radius:6px}
+.l2 .con{max-width:none;padding:52px max(28px,calc((100% - 1104px)/2));margin-top:30px;background:#0b0d14;color:#fff}.l2.s-fitness .con{background:#c8162b}.l2.s-swim .con{background:#0a4fd0}
+.l2 .con h2{margin-bottom:10px}.l2 .con p{font-size:20px;margin-bottom:22px;max-width:56ch}
 
-  <section id="sites">
-    <h2>Three sides of BobbMann</h2>
-    <p class="sub">Everything I make lives in one of these.</p>
-    <div class="doors">
-      <a class="door prod" href="https://bobbmannproductions.com">
-        <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="3"/><path d="M48 38 L86 60 L48 82 Z" fill="#fff"/></svg>
-        <h3>Productions</h3>
-        <p>The apps, tools and projects I've built, all in one showcase.</p>
-        <span class="url">bobbmannproductions.com →</span>
-      </a>
-      <a class="door fit" href="https://bobbmannfitness.com">
-        <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="4" y="4" width="112" height="112" rx="26" fill="#c8162b"/><path d="M16 64 H40 L48 44 L60 86 L70 34 L78 64 H104" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <h3>Fitness</h3>
-        <p>Zoned In, my training app, plus the testing and coaching tools behind it.</p>
-        <span class="url">bobbmannfitness.com →</span>
-      </a>
-      <a class="door swim" href="https://bobbmannswim.com">
-        <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M8 50 q13 -14 26 0 t26 0 t26 0 t26 0" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M8 74 q13 -14 26 0 t26 0 t26 0 t26 0" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="7" stroke-linecap="round"/></svg>
-        <h3>Swim</h3>
-        <p>Swim lessons, open water coaching and my swim tools.</p>
-        <span class="url">bobbmannswim.com →</span>
-      </a>
-    </div>
-  </section>
+.site footer span a{margin-left:14px;text-decoration:underline}
+.l2 .posts,.l2 .minis,.l2 .minis.m3{display:flex;flex-wrap:wrap;gap:16px}
+.l2 .post{flex:1 1 30%}.l2 .n8 .post:nth-child(1),.l2 .n8 .post:nth-child(2){flex-basis:45%}.l2 .mini{flex:1 1 30%}.l2 .minis.m2 .mini{flex-basis:45%}
 
-  <section class="about" id="about">
-    <div>
-      <h2>About Bobby</h2>
-      <p class="sub" style="margin-bottom:14px">I'm Bobby Manning. I coach swimmers and triathletes, run performance testing, and teach group fitness in Dallas.</p>
-      <p class="sub">Before coaching I spent years in live event video, working up from the warehouse to director of video. Now I put that same build-it-yourself energy into apps that make coaching and training easier.</p>
-    </div>
-    <div class="facts">
-      <div class="fact"><b>2021</b><span>Started coaching swim</span></div>
-      <div class="fact"><b>Founder</b><span>of a youth competitive swim team</span></div>
-      <div class="fact"><b>Triathlete</b><span>TexasMan, Blackland and Spartan races</span></div>
-      <div class="fact"><b>Builder</b><span>Training, timing and coaching apps</span></div>
-    </div>
-  </section>
+@media(max-width:760px){
+.site nav{padding:12px 18px;flex-wrap:wrap;gap:8px 16px}.site .links{gap:18px;font-size:15px;width:100%;flex:none}
+.site .sec,.site .con,.site .hero{padding:28px 18px}
+.site .hero{grid-template-columns:1fr;gap:22px}.site .hv{justify-content:center}
+.site .about{grid-template-columns:1fr;gap:18px}.site .about .face{width:140px;height:140px}
+.site .bibs,.site .doors,.site .lake{grid-template-columns:1fr;gap:12px}
+.site .facts{grid-template-columns:1fr;gap:12px}
+.l2 h1{font-size:44px;letter-spacing:-1px}.l2 h2{font-size:30px}.l2 .hero{padding:30px 18px}.l2 .hero p{font-size:18px;margin:12px 0 18px}
+.l2 .ring{width:220px;height:220px}.l2 .hv .face{width:220px;height:220px;border-width:8px}
+.l2 .posts{display:block}.l2 .post,.l2 .n6 .post:nth-child(6){height:auto;display:block;margin-bottom:12px}.l2 .minis,.l2 .minis.m3{grid-template-columns:1fr;gap:12px;margin-top:0}.l2 .n6 .p-max .shot,.l2 .n6 .p-max .shot img{height:270px}
+.l2 .mini .ic{width:68px;height:68px;border-radius:16px}.l2 .mini h3{font-size:19px}.l2 .mini p{font-size:15px}
+.l2 .con{padding:34px 18px}
 
-  <section class="contact" id="contact">
-    <div>
-      <h2>Let's talk</h2>
-      <p>Email: <a href="mailto:bobby@bobbmann.com">bobby@bobbmann.com</a></p>
-      <p>Instagram: <a href="https://instagram.com/bobbmannfitness">@bobbmannfitness</a></p>
-    </div>
-    <a class="btn main" href="mailto:bobby@bobbmann.com">Email Bobby</a>
-  </section>
+.l2 .mini{flex:1 1 100%}.site footer span{display:block;margin-top:8px}.site footer span a{margin:0 14px 0 0;display:inline-block;padding:6px 0}
+}
 
-  <footer>© 2026 Bobbmann Productions LLC</footer>
-</div>
-</body>
-</html>
+/* bobbmann.com: Cover Flow */
+.lc{--w:380px;background:#07080d;color:#fff;font-family:Arch,Archivo,sans-serif}
+.lc h1,.lc h2{font-stretch:118%;font-weight:850;letter-spacing:-1px;line-height:1.02}
+.lc nav{justify-content:center;padding:18px 28px 6px}.lc nav .brand{display:none}
+.lc .top{max-width:1160px;margin:0 auto;padding:6px 28px 0;display:flex;align-items:center;justify-content:center;gap:26px}
+.lc .top img{width:132px;height:132px}.lc h1{font-size:60px}.lc .top p{font-size:19px;max-width:44ch;margin-top:8px;color:#dfe3ec}
+.lc .car{padding:30px 0 26px}
+/* The covers. Each one turns on its own; the script sets the turn from where it sits. */
+.lc .stage{position:relative;height:calc(var(--w)*1.34);overflow:hidden;perspective:calc(var(--w)*2.6);perspective-origin:50% 34%;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.lc .stage.drag{cursor:grabbing}
+.lc .card{position:absolute;top:calc(var(--w)*.06);left:50%;width:var(--w);height:var(--w);margin-left:calc(var(--w)/-2);will-change:transform;backface-visibility:hidden}
+.lc .cover{position:absolute;inset:0;overflow:hidden;border-radius:10px}
+.lc .cover::after,.lc .mirror::after{content:"";position:absolute;inset:0;background:#04050a;opacity:var(--dim,0)}
+/* Reflection on the floor */
+.lc .mirror{position:absolute;left:0;right:0;top:calc(100% + 3px);height:34%;overflow:hidden;opacity:.55;-webkit-mask-image:linear-gradient(#000,transparent 92%);mask-image:linear-gradient(#000,transparent 92%)}
+.lc .mirror .cover{inset:0 0 auto;height:var(--w);transform:scaleY(-1)}
+.lc .cover img{-webkit-user-drag:none;pointer-events:none}
+.lc .cover .ic{position:absolute;left:6%;top:6%;width:21%;border-radius:23%;border:2px solid rgba(255,255,255,.45)}
+.lc .shot{position:absolute;left:32%;width:56%;top:11%;bottom:0;border:calc(var(--w)*.022) solid #0c0e14;border-bottom:0;border-radius:calc(var(--w)*.07) calc(var(--w)*.07) 0 0;overflow:hidden;background:#0c0e14}
+.lc .shot img{width:100%}
+.lc .sh-max,.lc .sh-maxgame,.lc .sh-watchmesurf{inset:0;width:100%;border:0;border-radius:0}
+.lc .sh-max img,.lc .sh-maxgame img,.lc .sh-watchmesurf img{width:100%;height:100%;object-fit:cover;object-position:56% 50%}
+.lc .sh-home{left:28%;width:52%;top:8%;border:0;border-radius:0;background:none}
+.lc .sh-watch{left:14%;width:72%;top:14%;bottom:14%;border:calc(var(--w)*.03) solid #cfd6e4;border-radius:50%}
+.lc .k-watch .ic,.lc .k-max .ic,.lc .k-maxgame .ic{display:none}
+.lc .bi{position:absolute;left:11%;top:11%;width:78%}
+.lc .k-slowfast .bi,.lc .k-coachsplit .bi{border-radius:0}
+/* Name, one line and the link for the front cover, between the arrows */
+.lc .now{display:grid;grid-template-columns:64px minmax(0,440px) 64px;justify-content:center;align-items:center;gap:20px;padding:0 18px;margin-top:-6px}
+.lc .caps{display:grid}
+.lc .cap{grid-area:1/1;text-align:center;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .22s,transform .3s,visibility 0s .22s}
+.lc .cap.on{opacity:1;visibility:visible;transform:none;transition:opacity .3s .06s,transform .35s .06s}
+.lc .cap h3{font-size:32px;font-stretch:112%;font-weight:820;line-height:1.05;letter-spacing:-.5px;margin-bottom:6px}.lc .cap p{font-size:17px;line-height:1.35;margin:0 auto 12px;max-width:36ch;color:#dfe3ec}
+.lc .go{display:inline-block;white-space:nowrap;font-weight:750;font-size:16px;background:#fff;color:#12141a;border-radius:8px;padding:11px 18px}
+.lc .go.off{background:none;color:#dfe3ec;padding:11px 0}
+.lc .ar{width:64px;height:64px;border-radius:50%;border:0;background:#fff;color:#12141a;cursor:pointer;padding:17px}
+.lc .ar svg{display:block;width:30px;height:30px}
+.lc .dock{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:1160px;margin:22px auto 0;padding:6px 20px}
+.lc .dock button{border:0;background:none;padding:3px;border-radius:16px;cursor:pointer;flex:none}
+.lc .dock img{width:54px;height:54px;border-radius:13px;opacity:.75}
+.lc .dock button.on{background:#fff}.lc .dock button.on img,.lc .dock button:hover img{opacity:1}
+.lc .pp{display:block;margin:12px auto 0;border:2px solid rgba(255,255,255,.6);background:none;color:#fff;font:650 15px/1 Arch,Archivo,sans-serif;border-radius:30px;min-height:44px;padding:0 18px;cursor:pointer}
+.lc .pp svg{width:18px;height:18px;vertical-align:-4px;margin-right:7px}.lc .pp .i2,.lc .pp.off .i1{display:none}.lc .pp.off .i2{display:inline}
+.lc button:focus-visible{outline:3px solid #f0b323;outline-offset:3px}
+.lc h2{font-size:42px;margin-bottom:22px}.lc .door{border-radius:14px}.lc .door b{font-weight:800}.lc .d-productions{background:#39415a}
+.lc .con p{font-size:20px;margin:8px 0 20px}.lc .btn{background:#fff;color:#12141a;border-radius:8px}.lc .btn.two{background:none;color:#fff;border:2px solid #fff;padding:12px 22px}
+.site.lc{transition:background-color .6s}
+@media(max-width:760px){
+.lc{--w:min(57vw,280px)}.lc nav{padding:12px 18px 4px}.lc .top{padding:4px 18px 0;gap:14px;justify-content:flex-start}.lc .top img{width:84px;height:84px}.lc h1{font-size:36px}.lc .top p{font-size:15px;line-height:1.3;margin-top:4px}
+.lc .car{padding:18px 0}
+.lc .now{grid-template-columns:50px minmax(0,1fr) 50px;gap:8px;padding:0 12px}
+.lc .cap h3{font-size:25px}.lc .cap p{font-size:15px;margin-bottom:10px}
+.lc .ar{width:50px;height:50px;padding:12px}.lc .ar svg{width:26px;height:26px}
+.lc .dock{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin-top:14px;padding:4px 18px 8px;gap:6px}
+.lc h2{font-size:30px;margin-bottom:14px}
+}
+.site{overflow:clip}
+.site.lc{min-height:100vh}
+</style></head><body>
+<div class="site lc s-hub"><nav><a class="brand" href="#"><img src="img/logo-round.png" alt="">BobbMann</a><span class="links"><a href="#apps">Apps</a><a href="#sites">Sites</a><a href="#about">About</a><a href="#contact">Contact</a></span></nav><header class="top"><img src="img/logo-round.png" alt="BobbMann logo"><div><h1>BobbMann</h1><p>Swim coach, triathlete and builder of apps for athletes and coaches. Dallas, Texas.</p></div></header><section class="car" id="apps" role="region" aria-roledescription="carousel" aria-label="Apps I’ve built"><div class="stage"><div class="card k-zonedin" data-app="zonedin" data-c="#b3202f"><div class="cover" style="background:#b3202f;color:#fff"><img class="ic" src="img/i-zonedin.png" alt="Zoned In icon"><div class="shot sh-zonedin"><img src="img/s-zonedin.jpg" alt="Zoned In screen"></div></div></div><div class="card k-swimmeet" data-app="swimmeet" data-c="#0a4fd0"><div class="cover" style="background:#0a4fd0;color:#fff"><img class="ic" src="img/i-swimmeet.png" alt="Swim Meet Studio icon"><div class="shot sh-swimmeet"><img src="img/s-swimmeet.png" alt="Swim Meet Studio screen"></div></div></div><div class="card k-timeathon" data-app="timeathon" data-c="#f0b323"><div class="cover" style="background:#f0b323;color:#1a1712"><img class="ic" src="img/i-timeathon.png" alt="Timeathon icon"><div class="shot sh-timeathon"><img src="img/s-timeathon.png" alt="Timeathon screen"></div></div></div><div class="card k-coachsplit" data-app="coachsplit" data-c="#0a2036"><div class="cover" style="background:#0a2036;color:#fff"><img class="ic" src="img/i-coachsplit.png" alt="CoachSplit icon"><div class="shot sh-coachsplit"><img src="img/s-coachsplit.png" alt="CoachSplit screen"></div></div></div><div class="card k-watchmesurf" data-app="watchmesurf" data-c="#0a86c9"><div class="cover" style="background:#0a86c9;color:#fff"><img class="ic" src="img/i-watchmesurf.png" alt="WatchMeSurf icon"><div class="shot sh-watchmesurf"><img src="img/s-wave.png" alt="WatchMeSurf screen"></div></div></div><div class="card k-max" data-app="max" data-c="#f47a1f"><div class="cover" style="background:#f47a1f;color:#1c0d00"><img class="ic" src="img/i-max.png" alt="Max &amp; the Crew icon"><div class="shot sh-max"><img src="img/s-max.jpg" alt="Max &amp; the Crew screen"></div></div></div><div class="card k-home" data-app="home" data-c="#e4572e"><div class="cover" style="background:#e4572e;color:#fff"><img class="ic" src="img/i-home.png" alt="BobbMann Home icon"><div class="shot sh-home"><img src="img/riley.png" alt="BobbMann Home screen"></div></div></div><div class="card k-watch" data-app="watch" data-c="#16305e"><div class="cover" style="background:#16305e;color:#fff"><img class="ic" src="img/i-watch.png" alt="Garmin watch apps icon"><div class="shot sh-watch"><img src="img/s-zwatch.jpg" alt="Garmin watch apps screen"></div></div></div><div class="card k-vo2" data-app="vo2" data-c="#5b1fb8"><div class="cover" style="background:#5b1fb8;color:#fff"><img class="bi" src="img/i-vo2.png" alt="VO2 Lab icon"></div></div><div class="card k-slowfast" data-app="slowfast" data-c="#f6e9df"><div class="cover" style="background:#f6e9df;color:#14182a"><img class="bi" src="img/i-slowfast.png" alt="Slow Fast icon"></div></div><div class="card k-clubwave" data-app="clubwave" data-c="#0e2a3b"><div class="cover" style="background:#0e2a3b;color:#fff"><img class="bi" src="img/i-clubwave.png" alt="Clubwave icon"></div></div><div class="card k-swimsync" data-app="swimsync" data-c="#0f1c2e"><div class="cover" style="background:#0f1c2e;color:#fff"><img class="bi" src="img/i-swimsync.png" alt="Swim Sync icon"></div></div><div class="card k-dq" data-app="dq" data-c="#c8162b"><div class="cover" style="background:#c8162b;color:#fff"><img class="bi" src="img/i-dq.png" alt="DQ rules guide icon"></div></div></div><div class="now"><button class="ar prev" aria-label="Previous app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="caps"><div class="cap" data-app="zonedin"><h3>Zoned In</h3><p>Build a workout, train in your zones, stay in step with your coach.</p><a class="go" href="https://zonedin.app" target="_blank" rel="noopener">Open Zoned In</a></div><div class="cap" data-app="swimmeet"><h3>Swim Meet Studio</h3><p>Run a whole swim meet from the phones on the pool deck.</p><a class="go" href="https://swimmeet.studio" target="_blank" rel="noopener">Open Swim Meet Studio</a></div><div class="cap" data-app="timeathon"><h3>Timeathon</h3><p>Time a kids’ triathlon with one tap per split. Families watch live.</p><a class="go" href="https://timeathon.com" target="_blank" rel="noopener">Open Timeathon</a></div><div class="cap" data-app="coachsplit"><h3>CoachSplit</h3><p>Before and after video, side by side, with drills to fix it.</p><a class="go" href="https://coachsplit.live" target="_blank" rel="noopener">Open CoachSplit</a></div><div class="cap" data-app="watchmesurf"><h3>WatchMeSurf</h3><p>Films every ride on the city wave and cuts a clip for each surfer.</p><span class="go off">Private build</span></div><div class="cap" data-app="max"><h3>Max &amp; the Crew</h3><p>Kids’ books and coloring books, out now on Amazon.</p><span class="go off">Out now</span></div><div class="cap" data-app="home"><h3>BobbMann Home</h3><p>My own Android home screen, starring my dog Riley.</p><span class="go off">Private build</span></div><div class="cap" data-app="watch"><h3>Garmin watch apps</h3><p>Workouts, surf tracking, pace clocks and music on the wrist.</p><span class="go off">Private build</span></div><div class="cap" data-app="vo2"><h3>VO2 Lab</h3><p>Turns raw VO2 max and lactate tests into clean reports.</p><span class="go off">Private build</span></div><div class="cap" data-app="slowfast"><h3>Slow Fast</h3><p>A guided fasting tracker.</p><span class="go off">In the works</span></div><div class="cap" data-app="clubwave"><h3>Clubwave</h3><p>Scheduling and sign-ups for clubs.</p><span class="go off">In the works</span></div><div class="cap" data-app="swimsync"><h3>Swim Sync</h3><p>Matches your Garmin to the pace clock on the wall.</p><span class="go off">Private build</span></div><div class="cap" data-app="dq"><h3>DQ rules guide</h3><p>Swimming disqualification rules, quick to find on deck.</p><span class="go off">Private build</span></div></div><button class="ar next" aria-label="Next app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="dock"><button data-app="zonedin" aria-label="Zoned In" title="Zoned In"><img class="ic" src="img/i-zonedin.png" alt="Zoned In icon"></button><button data-app="swimmeet" aria-label="Swim Meet Studio" title="Swim Meet Studio"><img class="ic" src="img/i-swimmeet.png" alt="Swim Meet Studio icon"></button><button data-app="timeathon" aria-label="Timeathon" title="Timeathon"><img class="ic" src="img/i-timeathon.png" alt="Timeathon icon"></button><button data-app="coachsplit" aria-label="CoachSplit" title="CoachSplit"><img class="ic" src="img/i-coachsplit.png" alt="CoachSplit icon"></button><button data-app="watchmesurf" aria-label="WatchMeSurf" title="WatchMeSurf"><img class="ic" src="img/i-watchmesurf.png" alt="WatchMeSurf icon"></button><button data-app="max" aria-label="Max &amp; the Crew" title="Max &amp; the Crew"><img class="ic" src="img/i-max.png" alt="Max &amp; the Crew icon"></button><button data-app="home" aria-label="BobbMann Home" title="BobbMann Home"><img class="ic" src="img/i-home.png" alt="BobbMann Home icon"></button><button data-app="watch" aria-label="Garmin watch apps" title="Garmin watch apps"><img class="ic" src="img/i-watch.png" alt="Garmin watch apps icon"></button><button data-app="vo2" aria-label="VO2 Lab" title="VO2 Lab"><img class="ic" src="img/i-vo2.png" alt="VO2 Lab icon"></button><button data-app="slowfast" aria-label="Slow Fast" title="Slow Fast"><img class="ic" src="img/i-slowfast.png" alt="Slow Fast icon"></button><button data-app="clubwave" aria-label="Clubwave" title="Clubwave"><img class="ic" src="img/i-clubwave.png" alt="Clubwave icon"></button><button data-app="swimsync" aria-label="Swim Sync" title="Swim Sync"><img class="ic" src="img/i-swimsync.png" alt="Swim Sync icon"></button><button data-app="dq" aria-label="DQ rules guide" title="DQ rules guide"><img class="ic" src="img/i-dq.png" alt="DQ rules guide icon"></button></div><button class="pp"><span class="i1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h4v16H7zM14 4h4v16h-4z" fill="currentColor"/></svg>Pause</span><span class="i2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>Play</span></button></section><section class="sec sites" id="sites"><h2>More from BobbMann</h2><div class="doors"><a class="door d-fitness" href="https://bobbmannfitness.com"><span class="g"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 32h52M16 18v28M48 18v28M8 25v14M56 25v14"/></g></svg></span><b>Fitness</b><span>Training, races and training apps</span></a><a class="door d-swim" href="https://bobbmannswim.com"><span class="g"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><circle cx="44" cy="20" r="7"/><path d="M8 36l18-14 14 14M4 50q7-7 14 0t14 0 14 0 14 0"/></g></svg></span><b>Swim</b><span>Lessons, open water and swim apps</span></a><a class="door d-productions" href="https://bobbmannproductions.com"><span class="g"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 58V8M16 10h34l-8 11 8 11H16"/></g></svg></span><b>Productions</b><span>Everything I’ve made</span></a></div></section><section class="sec ab" id="about"><h2>About me</h2><div class="about"><div><img class="face" src="img/bobby.jpg" alt="Bobby Manning"></div><div><p>I coach swimmers and triathletes, run performance testing and teach group fitness. Before coaching I spent about ten years in live event video, working up from the warehouse to director of video. Now I build the apps I wish I had on deck and on race day.</p></div></div></section><section class="con" id="contact"><h2>Say hello</h2><p>Got an app idea or a question? Send me a note.</p><a class="btn" href="mailto:bobby@bobbmann.com">Email Bobby</a><a class="btn two" href="https://instagram.com/bobbmannfitness">@bobbmannfitness</a></section><footer>© 2026 Bobbmann Productions LLC <span><a href="https://bobbmannproductions.com">BobbMann Productions</a> <a href="https://bobbmannfitness.com">BobbMann Fitness</a> <a href="https://bobbmannswim.com">BobbMann Swim</a></span></footer></div>
+<script>
+// Cover Flow for the apps: swipe, flick, arrows, icons, trackpad and arrow keys. It turns by itself until someone uses it.
+function appCarousel(root){
+  const $=s=>root.querySelector(s),stage=$('.stage'),dock=$('.dock'),pp=$('.pp'),caps=$('.caps'),site=root.closest('.site');
+  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let cards=[],dots=[],names=[],pos=0,want=0,front=-1,playing=!calm,hold=0,hover=false,drag=null,frame=0,then=0,swiped=0,last=Date.now();
+  const n=()=>cards.length,mod=i=>((i%n())+n())%n(),clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+  // Each cover gets its reflection once
+  stage.querySelectorAll('.card').forEach(c=>{const m=document.createElement('div'),f=c.querySelector('.cover').cloneNode(true);m.className='mirror';m.setAttribute('aria-hidden','true');f.querySelectorAll('img').forEach(i=>i.alt='');m.append(f);c.append(m)});
+  function place(){
+    if(!n())return;
+    const w=cards[0].offsetWidth||1,wide=stage.clientWidth,phone=wide<700,far=Math.min(6,n()/2);
+    const first=phone?.66:.8,step=phone?.27:.3;
+    cards.forEach((c,i)=>{
+      let d=i-pos;d-=Math.round(d/n())*n();
+      const a=Math.abs(d),s=Math.sign(d),t=Math.min(a,1),e=t*t*(3-2*t);           // e: 0 facing you, 1 fully turned
+      const x=s*(e*first+Math.max(a-1,0)*step)*w,z=-e*w*.42;
+      c.style.transform=`translate3d(${x.toFixed(1)}px,0,${z.toFixed(1)}px) rotateY(${(-s*e*64).toFixed(2)}deg)`;
+      c.style.zIndex=100-Math.round(a*10);
+      const show=clamp((far-a)/.7,0,1);c.style.opacity=show.toFixed(2);c.style.visibility=show?'':'hidden';
+      c.style.setProperty('--dim',(e*.34+Math.min(Math.max(a-1,0),4)*.07).toFixed(3));
+    });
+    const at=mod(Math.round(pos));if(at!==front){front=at;named()}
+  }
+  function named(){
+    dots.forEach((b,i)=>{b.classList.toggle('on',i===front);i===front?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')});
+    names.forEach((b,i)=>{b.classList.toggle('on',i===front);b.inert=i!==front});
+    const b=dots[front];if(dock.scrollWidth>dock.clientWidth)dock.scrollTo({left:b.offsetLeft-dock.offsetLeft-dock.clientWidth/2+b.offsetWidth/2,behavior:calm?'auto':'smooth'});
+    if(site)site.style.backgroundColor=shade(cards[front].dataset.c);
+  }
+  // A dark version of the app's own color behind the whole page
+  function shade(h){const v=[1,3,5].map(i=>parseInt(h.substr(i,2),16)*.2+[5,6,10][(i-1)/2]*.8);return'rgb('+v.map(Math.round).join(',')+')'}
+  // Glide toward the cover we want, a little each frame
+  function run(now){
+    const dt=Math.min(50,now-then||16);then=now;
+    pos+=(want-pos)*(1-Math.exp(-dt/125));
+    if(Math.abs(want-pos)<.0015)pos=want;
+    place();frame=pos===want||drag?0:requestAnimationFrame(run);
+  }
+  function go(i,user){want=i;if(user)hold=Date.now()+9000;last=Date.now();if(calm){pos=i;place()}else if(!frame){then=0;frame=requestAnimationFrame(run)}}
+  function to(i){let d=i-mod(Math.round(want));d-=Math.round(d/n())*n();go(Math.round(want)+d,true)}
+  function refresh(){const v=x=>[...x.children].filter(c=>c.dataset.app&&!c.hidden);cards=v(stage);dots=v(dock);names=v(caps);caps.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));want=pos=n()?mod(Math.round(want)):0;front=-1;place()}
+  $('.prev').onclick=()=>go(Math.round(want)-1,true);
+  $('.next').onclick=()=>go(Math.round(want)+1,true);
+  dock.onclick=v=>{const b=v.target.closest('button');if(b)to(dots.indexOf(b))};
+  root.addEventListener('keydown',v=>{if(v.key==='ArrowLeft'||v.key==='ArrowRight'){v.preventDefault();go(Math.round(want)+(v.key==='ArrowRight'?1:-1),true)}});
+  const label=()=>pp.classList.toggle('off',!playing);
+  pp.onclick=()=>{playing=!playing;hold=0;last=Date.now();label()};
+  // Wait while the mouse is on something they may be about to press
+  root.addEventListener('pointermove',v=>{hover=v.pointerType==='mouse'&&!!v.target.closest('.go,.ar,.dock')});
+  root.addEventListener('pointerleave',()=>hover=false);
+  // Drag the covers; a quick flick runs past several
+  const reach=()=>cards[0].offsetWidth*.62;
+  stage.addEventListener('pointerdown',v=>{if(v.button||!n())return;drag={x:v.clientX,p:pos,id:v.pointerId,m:0,lx:v.clientX,lt:v.timeStamp,v:0}});
+  stage.addEventListener('pointermove',v=>{
+    if(!drag||v.pointerId!==drag.id)return;
+    const dx=v.clientX-drag.x;
+    if(!drag.m){if(Math.abs(dx)<8)return;drag.m=1;cancelAnimationFrame(frame);frame=0;drag.p=pos;drag.x=v.clientX;stage.classList.add('drag');try{stage.setPointerCapture(v.pointerId)}catch(x){}return}
+    const dt=v.timeStamp-drag.lt;if(dt>0){drag.v=drag.v*.6+(v.clientX-drag.lx)/dt*.4;drag.lx=v.clientX;drag.lt=v.timeStamp}
+    want=pos=drag.p-dx/reach();place()});
+  const end=v=>{
+    if(!drag||v.pointerId!==drag.id)return;
+    const g=drag;drag=null;stage.classList.remove('drag');if(!g.m)return;
+    swiped=Date.now();const still=v.timeStamp-g.lt>90,throwBy=still?0:clamp(-g.v*190/reach(),-4,4);
+    let t=Math.round(pos+throwBy);if(!still&&t===Math.round(g.p)&&Math.abs(g.v)>.25)t+=g.v<0?1:-1;
+    go(t,true)};
+  stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
+  // Sideways on a trackpad
+  let settle=0;
+  stage.addEventListener('wheel',v=>{if(Math.abs(v.deltaX)<=Math.abs(v.deltaY)||!n())return;v.preventDefault();want=pos=pos+v.deltaX/reach()*.7;hold=Date.now()+9000;place();clearTimeout(settle);settle=setTimeout(()=>go(Math.round(pos),true),130)},{passive:false});
+  // Tap a side cover to bring it forward; tap the front one to open the app
+  stage.addEventListener('click',v=>{
+    if(Date.now()-swiped<300)return;
+    const c=v.target.closest('.card'),i=cards.indexOf(c);if(i<0)return;
+    if(i!==mod(Math.round(want)))to(i);else{const a=names[i].querySelector('a.go');if(a)a.click()}});
+  stage.addEventListener('dragstart',v=>v.preventDefault());
+  addEventListener('resize',place);
+  setInterval(()=>{const seen=root.offsetParent!==null&&!document.hidden,f=root.querySelector(':focus-visible');
+    if(playing&&seen&&!hover&&!drag&&!f&&Date.now()>hold&&Date.now()-last>=3400)go(Math.round(want)+1)},200);
+  label();refresh();
+  return{refresh,go,get pos(){return pos},get want(){return want}};
+}
+
+appCarousel(document.querySelector(".car"));
+</script></body></html>
